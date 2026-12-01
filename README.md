@@ -2,16 +2,16 @@
 
 > **dsh 插件家族**：23 个插件同一目录 **[dsh-plugin-family](https://github.com/121212165/dsh-plugin-family)**。
 
-**EN** — Scaffold and static validator for dsh plugins. Generates a 10-file source/configuration skeleton and reports missing files or metadata. `/forge new` and `forge_new` show a file manifest without writing. Writing requires both `/forge new!` and `allowWrite=true`; generated projects still need review, dependency setup, build and independent verification.
+**EN** — Scaffold and static validator for dsh plugins. Generates a 10-file source/configuration skeleton and reports missing files or metadata. `/plugin-forge new` and `forge_new` show a file manifest without writing. Writing requires both `/plugin-forge new!` and `allowWrite=true`; generated projects still need review, dependency setup, build and independent verification.
 
-**中文** —— 插件脚手架：给一个 short 名（如 `my-tool`），生成 10 文件源码与配置骨架；普通命令和工具只回显文件清单，不落盘。仅 `/forge new!` 且 `allowWrite=true` 时写盘。`/forge check` 静态检查文件、字段、scripts、engines 和 lib 入口，不能替代真实构建或最终验收。
+**中文** —— 插件脚手架：给一个 short 名（如 `my-tool`），生成 10 文件源码与配置骨架；普通命令和工具只回显文件清单，不落盘。仅 `/plugin-forge new!` 且 `allowWrite=true` 时写盘。`/plugin-forge check` 静态检查文件、字段、scripts、engines 和 lib 入口，不能替代真实构建或最终验收。
 
 ## 功能与用法
 
-- `/forge new <short> [描述]`：生成骨架，回显文件名与内容长度清单，不展示完整文件正文。
-- `/forge new! <short> [描述]`：请求写盘，仍需配置 `allowWrite=true`；否则拒写并回显清单。
-- `/forge check <short|Windows 盘符绝对路径>`：体检并报告缺项；请显式传入目标。
-- `/forge list`：列出 workspace 中名称以 `dsh-plugin-` 开头的条目，不验证其是否为插件目录。
+- `/plugin-forge new <short> [描述]`：生成骨架，回显文件名与内容长度清单，不展示完整文件正文。
+- `/plugin-forge new! <short> [描述]`：请求写盘，仍需配置 `allowWrite=true`；否则拒写并回显清单。
+- `/plugin-forge check <short|Windows 盘符绝对路径>`：体检并报告缺项；请显式传入目标。
+- `/plugin-forge list`：列出 workspace 中名称以 `dsh-plugin-` 开头的条目，不验证其是否为插件目录。
 - `forge_new` 工具：接收 `short`、`description`，始终只回显清单，即使 `allowWrite=true` 也不落盘。
 - `forge_check` 工具：接收 `dir`，支持 short 名或 Windows 盘符绝对路径。
 - 导出的 `forgeFiles(input)` 返回各文件的 `path` 与 `content`，供代码调用；未注册 `forge_files` 工具。
@@ -46,7 +46,7 @@
 
 ## 验证状态
 
-- 本次维护在 Windows / Node.js v25.7.0 运行 `npm run check` 通过：类型检查、10/10 测试与构建均通过。
+- 本次维护在 Windows / Node.js v25.7.0 运行 `npm run check` 通过：类型检查、11/11 测试与构建均通过。
 - 测试涉及名称清洗、10 文件模板、静态缺项、mock 命令 / 工具与拒写门禁。
 - 模板测试仅检查内容与缺项，未实际安装并编译生成项目，也未调用外部 `verify-plugin.mjs`。
 - 仓内 dist-guard 配置为 Ubuntu / Node 25，本次未运行或核验实际 Linux CI。

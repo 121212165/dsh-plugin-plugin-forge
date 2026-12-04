@@ -18,9 +18,14 @@ const tools: Tool[] = [];
 const mkCtx = (): never => ({ logger: () => ({ info() {}, warn() {} }), commands: { register(definition: never) { commands.push(definition as never); } }, tools: { register(definition: never) { tools.push(definition as never); } } } as never);
 
 apply(mkCtx(), { enabled: true, workspaceRoot: root, allowWrite: false, order: 790 });
-const forge = () => commands.find((entry) => entry.name === 'forge')!;
+const forge = () => commands.find((entry) => entry.name === 'plugin-forge')!;
 
-test('/forge new：回显 10 文件 + 不落盘', () => {
+test('scaffold command uses a unique name and does not register the task-forge /forge command', () => {
+  assert.deepEqual(commands.map((entry) => entry.name), ['plugin-forge']);
+  assert.notEqual(commands[0]!.name, 'forge');
+});
+
+test('/plugin-forge new：回显 10 文件 + 不落盘', () => {
   const out = forge().handler({ rawInput: 'new hopper 产出跳板说明的插件' });
   assert.equal(out.kind, 'success');
   assert.match(out.text, /拟生成 .*dsh-plugin-hopper/);
@@ -28,19 +33,19 @@ test('/forge new：回显 10 文件 + 不落盘', () => {
   assert.ok(!existsSync(join(root, 'dsh-plugin-hopper')));
 });
 
-test('/forge new!：allowWrite=false 拒写并回显', () => {
+test('/plugin-forge new!：allowWrite=false 拒写并回显', () => {
   const out = forge().handler({ rawInput: 'new! hopper 描述' });
   assert.match(out.text, /写盘被拒/);
   assert.ok(!existsSync(join(root, 'dsh-plugin-hopper')));
 });
 
-test('/forge check：short 名展开成目录', () => {
+test('/plugin-forge check：short 名展开成目录', () => {
   const out = forge().handler({ rawInput: 'check nope' });
   assert.match(out.text, /dsh-plugin-nope/);
   assert.match(out.text, /缺 \d+ 项/);
 });
 
-test('/forge list：列 workspace', () => {
+test('/plugin-forge list：列 workspace', () => {
   const out = forge().handler({ rawInput: 'list' });
   assert.match(out.text, /共 \d+ 个插件/);
 });
